@@ -1,0 +1,98 @@
+<div class="upload-wrapper">
+
+  <!-- Upload Card -->
+  <div class="upload-card">
+    <h2 class="title">Upload File</h2>
+
+    <label class="drop-zone" for="fileInput">
+      <div class="drop-icon">
+        <svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" fill="none" viewBox="0 0 24 24"
+          stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+            d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5m-13.5-9L12 3m0 0l4.5 4.5M12 3v13.5" />
+        </svg>
+      </div>
+      <p class="drop-text">Click to choose a file</p>
+      <input id="fileInput" type="file" (change)="onFileSelected($event)" hidden />
+    </label>
+
+    <div class="file-info" *ngIf="selectedFile">
+      <span class="file-name">📄 {{ selectedFile.name }}</span>
+      <button class="btn-view" (click)="viewSelectedFile()">View</button>
+    </div>
+
+    <button class="btn-upload" (click)="uploadFile()" [disabled]="isUploading || !selectedFile">
+      <span *ngIf="!isUploading">Upload</span>
+      <span *ngIf="isUploading" class="spinner-text">
+        <span class="spinner"></span> Uploading...
+      </span>
+    </button>
+
+    <p class="status" *ngIf="statusMessage">{{ statusMessage }}</p>
+  </div>
+
+  <!-- File List Card -->
+  <div class="list-card">
+    <div class="list-header">
+      <h2 class="title">Uploaded Files</h2>
+      <button class="btn-refresh" (click)="loadFiles()">↻ Refresh</button>
+    </div>
+
+    <div class="loading" *ngIf="isLoadingFiles">
+      <span class="spinner-blue"></span> Loading files...
+    </div>
+
+    <p class="empty" *ngIf="!isLoadingFiles && files.length === 0">No files uploaded yet.</p>
+
+    <div class="file-list" *ngIf="!isLoadingFiles && files.length > 0">
+      <div class="file-row" *ngFor="let file of files">
+        <div class="file-left">
+          <mat-icon class="file-icon">{{ getFileIcon(file.fileType) }}</mat-icon>
+          <div class="file-meta">
+            <span class="file-name">{{ file.fileName }}</span>
+            <span class="file-date">{{ file.uploadedAt | date: 'dd MMM yyyy, hh:mm a' }}</span>
+          </div>
+        </div>
+        <div class="file-actions">
+          <button class="btn-view" (click)="viewFile(file)">
+            <mat-icon>visibility</mat-icon> View
+          </button>
+          <button class="btn-download" (click)="downloadFile(file)">
+            <mat-icon>download</mat-icon> Download
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- Preview Modal -->
+<div class="modal-overlay" *ngIf="previewUrl" (click)="closePreview()">
+  <div class="modal-box" (click)="$event.stopPropagation()">
+
+    <div class="modal-header">
+      <span class="modal-title">{{ previewName }}</span>
+      <button class="modal-close" (click)="closePreview()">
+        <mat-icon>close</mat-icon>
+      </button>
+    </div>
+
+    <div class="modal-body">
+      <!-- PDF -->
+      <iframe *ngIf="previewType.includes('pdf')" [src]="previewUrl" width="100%" height="100%">
+      </iframe>
+
+      <!-- Image -->
+      <img *ngIf="previewType.includes('image')" [src]="previewUrl" class="preview-img" />
+
+      <!-- Unsupported -->
+      <div *ngIf="!previewType.includes('pdf') && !previewType.includes('image')" class="unsupported">
+        <mat-icon>insert_drive_file</mat-icon>
+        <p>Preview not available for this file type.</p>
+        <p>Please download to view.</p>
+      </div>
+    </div>
+
+  </div>
+</div>

@@ -1,0 +1,18 @@
+<div class="todo-container">
+  <h3>Todo List</h3>
+
+  <input
+    placeholder="New task"
+    [value]="task()"
+    (input)="task.set($any($event.target).value)"
+  />
+
+  <button (click)="addTask()">Add</button>
+
+  <ul>
+    <li *ngFor="let t of todos()">
+  {{ t.task }}
+  <button (click)="removeTask(t.id)">❌</button>
+</li>
+  </ul>
+</div>

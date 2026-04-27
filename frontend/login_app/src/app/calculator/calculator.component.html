@@ -1,0 +1,34 @@
+<div class="calculator" >
+
+  <div class="display">
+    <div class="expr">{{ expr() || '&nbsp;' }}</div>
+    <div class="value">{{ display() }}</div>
+  </div>
+
+  <div class="buttons">
+    <button class="clear" (click)="clear()">C</button>
+    <button (click)="toggleSign()">+/-</button>
+    <button (click)="percent()">%</button>
+    <button class="op" (click)="press('/')">÷</button>
+
+    <button (click)="press('7')">7</button>
+    <button (click)="press('8')">8</button>
+    <button (click)="press('9')">9</button>
+    <button class="op" (click)="press('*')">×</button>
+
+    <button (click)="press('4')">4</button>
+    <button (click)="press('5')">5</button>
+    <button (click)="press('6')">6</button>
+    <button class="op" (click)="press('-')">−</button>
+
+    <button (click)="press('1')">1</button>
+    <button (click)="press('2')">2</button>
+    <button (click)="press('3')">3</button>
+    <button class="op" (click)="press('+')">+</button>
+
+    <button class="zero" (click)="press('0')">0</button>
+    <button (click)="addDecimal()">.</button>
+    <button class="equal" (click)="calculate()">=</button>
+  </div>
+
+</div>

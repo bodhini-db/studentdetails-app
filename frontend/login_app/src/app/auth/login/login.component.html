@@ -1,0 +1,25 @@
+<div class="login-container">
+  <h2>Login</h2>
+
+  <label>Email</label>
+  <input type="email" (input)="email.set($any($event.target).value); validateEmail()"
+  />
+  <small class="error" *ngIf="emailError()">{{ emailError() }}</small>
+
+  <label>Password</label>
+  <input
+    type="password"
+    (input)="password.set($any($event.target).value); validatePassword()"
+  />
+  <small class="error" *ngIf="passwordError()">{{ passwordError() }}</small>
+
+  <button
+    (click)="login()"
+    [disabled]="emailError() || passwordError()"
+  >
+    Login
+  </button>
+  <small class="error" *ngIf="loginError()">
+  {{ loginError() }}
+</small>
+</div>

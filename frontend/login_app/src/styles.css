@@ -1,0 +1,44 @@
+/* You can add global styles to this file, and also import other style files */
+body {
+  font-family: Arial, sans-serif;
+  padding: 20px;
+}
+
+input {
+  padding: 6px;
+  margin: 4px;
+}
+
+button {
+  padding: 6px 12px;
+  margin-left: 4px;
+}
+
+nav a {
+  margin-right: 10px;
+}
+
+/* styles.css */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+ height: 100%;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+}
+    :host {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      width: 100%;
+      background: linear-gradient(135deg, #cdd4f5 0%, #d0aef3 100%);
+    }
+
+    .snack-success .mdc-snackbar__surface { background-color: #43a047 !important; }
+.snack-error   .mdc-snackbar__surface { background-color: #e53935 !important; }
